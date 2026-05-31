@@ -1,0 +1,480 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+class User
+{
+public:
+    string email;
+    string password;
+};
+
+class Student : public User
+{
+public:
+    int id;
+    string name;
+    string course;
+    int marks = 0;
+    int attendance = 0;
+};
+
+class Leave
+{
+public:
+    int leaveId;
+    int studentId;
+    string reason;
+    string status;
+};
+
+class Teacher : public User
+{
+public:
+    string name;
+};
+
+vector<Student> students;
+vector<Teacher> teachers;
+vector<Leave> leaves;
+
+void registerTeacher()
+{
+    Teacher t;
+
+    cout << "\nTeacher Name: ";
+    cin.ignore();
+    getline(cin, t.name);
+
+    cout << "Email: ";
+    cin >> t.email;
+
+    cout << "Password: ";
+    cin >> t.password;
+
+    teachers.push_back(t);
+
+    cout << "\nTeacher Registered Successfully\n";
+}
+
+bool teacherLogin()
+{
+    string email, password;
+
+    cout << "\nEmail: ";
+    cin >> email;
+
+    cout << "Password: ";
+    cin >> password;
+
+    for (auto &t : teachers)
+    {
+        if (t.email == email && t.password == password)
+            return true;
+    }
+
+    return false;
+}
+
+void addStudent()
+{
+    Student s;
+
+    cout << "\nStudent ID: ";
+    cin >> s.id;
+
+    cin.ignore();
+
+    cout << "Name: ";
+    getline(cin, s.name);
+
+    cout << "Course: ";
+    getline(cin, s.course);
+
+    cout << "Email: ";
+    cin >> s.email;
+
+    cout << "Password: ";
+    cin >> s.password;
+
+    students.push_back(s);
+
+    cout << "\nStudent Added Successfully\n";
+}
+
+void viewStudents()
+{
+    if (students.empty())
+    {
+        cout << "\nNo Students Found\n";
+        return;
+    }
+
+    for (auto &s : students)
+    {
+        cout << "\n----------------------";
+        cout << "\nID: " << s.id;
+        cout << "\nName: " << s.name;
+        cout << "\nCourse: " << s.course;
+        cout << "\nMarks: " << s.marks;
+        cout << "\nAttendance: " << s.attendance;
+        cout << "\n----------------------\n";
+    }
+}
+
+void updateStudent()
+{
+    int id;
+
+    cout << "\nEnter Student ID: ";
+    cin >> id;
+
+    for (auto &s : students)
+    {
+        if (s.id == id)
+        {
+            cin.ignore();
+
+            cout << "New Name: ";
+            getline(cin, s.name);
+
+            cout << "New Course: ";
+            getline(cin, s.course);
+
+            cout << "\nUpdated Successfully\n";
+            return;
+        }
+    }
+
+    cout << "\nStudent Not Found\n";
+}
+
+void deleteStudent()
+{
+    int id;
+
+    cout << "\nEnter Student ID: ";
+    cin >> id;
+
+    for (int i = 0; i < students.size(); i++)
+    {
+        if (students[i].id == id)
+        {
+            students.erase(students.begin() + i);
+
+            cout << "\nStudent Deleted\n";
+            return;
+        }
+    }
+
+    cout << "\nStudent Not Found\n";
+}
+
+void addMarks()
+{
+    int id;
+
+    cout << "\nStudent ID: ";
+    cin >> id;
+
+    for (auto &s : students)
+    {
+        if (s.id == id)
+        {
+            cout << "Enter Marks: ";
+            cin >> s.marks;
+
+            cout << "\nMarks Updated\n";
+            return;
+        }
+    }
+}
+
+void addAttendance()
+{
+    int id;
+
+    cout << "\nStudent ID: ";
+    cin >> id;
+
+    for (auto &s : students)
+    {
+        if (s.id == id)
+        {
+            s.attendance++;
+
+            cout << "\nAttendance Added\n";
+            return;
+        }
+    }
+}
+
+void viewLeaves()
+{
+    for (auto &l : leaves)
+    {
+        cout << "\nLeave ID: " << l.leaveId;
+        cout << "\nStudent ID: " << l.studentId;
+        cout << "\nReason: " << l.reason;
+        cout << "\nStatus: " << l.status;
+        cout << "\n-------------------\n";
+    }
+}
+
+void approveLeave()
+{
+    int id;
+
+    cout << "\nLeave ID: ";
+    cin >> id;
+
+    for (auto &l : leaves)
+    {
+        if (l.leaveId == id)
+        {
+            l.status = "Approved";
+            cout << "\nLeave Approved\n";
+            return;
+        }
+    }
+}
+
+void rejectLeave()
+{
+    int id;
+
+    cout << "\nLeave ID: ";
+    cin >> id;
+
+    for (auto &l : leaves)
+    {
+        if (l.leaveId == id)
+        {
+            l.status = "Rejected";
+            cout << "\nLeave Rejected\n";
+            return;
+        }
+    }
+}
+
+void registerStudent()
+{
+    Student s;
+
+    cout << "\nID: ";
+    cin >> s.id;
+
+    cin.ignore();
+
+    cout << "Name: ";
+    getline(cin, s.name);
+
+    cout << "Course: ";
+    getline(cin, s.course);
+
+    cout << "Email: ";
+    cin >> s.email;
+
+    cout << "Password: ";
+    cin >> s.password;
+
+    students.push_back(s);
+
+    cout << "\nStudent Registered Successfully\n";
+}
+
+int studentLogin()
+{
+    string email, password;
+
+    cout << "\nEmail: ";
+    cin >> email;
+
+    cout << "Password: ";
+    cin >> password;
+
+    for (int i = 0; i < students.size(); i++)
+    {
+        if (students[i].email == email &&
+            students[i].password == password)
+            return i;
+    }
+
+    return -1;
+}
+
+void viewProfile(int index)
+{
+    cout << "\nID: " << students[index].id;
+    cout << "\nName: " << students[index].name;
+    cout << "\nCourse: " << students[index].course;
+    cout << "\nMarks: " << students[index].marks;
+    cout << "\nAttendance: " << students[index].attendance;
+}
+
+void updateProfile(int index)
+{
+    cin.ignore();
+
+    cout << "\nNew Name: ";
+    getline(cin, students[index].name);
+
+    cout << "New Course: ";
+    getline(cin, students[index].course);
+
+    cout << "\nProfile Updated\n";
+}
+
+void applyLeave(int sid)
+{
+    Leave l;
+
+    l.leaveId = leaves.size() + 1;
+    l.studentId = sid;
+
+    cin.ignore();
+
+    cout << "\nReason: ";
+    getline(cin, l.reason);
+
+    l.status = "Pending";
+
+    leaves.push_back(l);
+
+    cout << "\nLeave Applied\n";
+}
+
+void checkLeaveStatus(int sid)
+{
+    bool found = false;
+
+    for (auto &l : leaves)
+    {
+        if (l.studentId == sid)
+        {
+            found = true;
+
+            cout << "\nLeave ID: " << l.leaveId;
+            cout << "\nReason: " << l.reason;
+            cout << "\nStatus: " << l.status;
+            cout << "\n------------------\n";
+        }
+    }
+
+    if (!found)
+        cout << "\nNo Leave Records\n";
+}
+
+int main()
+{
+    int choice;
+
+    while (true)
+    {
+        cout << "\n===== STUDENT MANAGEMENT SYSTEM =====";
+        cout << "\n1. Teacher Register";
+        cout << "\n2. Teacher Login";
+        cout << "\n3. Student Register";
+        cout << "\n4. Student Login";
+        cout << "\n5. Exit";
+        cout << "\nChoice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            registerTeacher();
+            break;
+
+        case 2:
+        {
+            if (teacherLogin())
+            {
+                int ch;
+
+                do
+                {
+                    cout << "\n\n--- Teacher Panel ---";
+                    cout << "\n1.Add Student";
+                    cout << "\n2.View Students";
+                    cout << "\n3.Update Student";
+                    cout << "\n4.Delete Student";
+                    cout << "\n5.Add Marks";
+                    cout << "\n6.Add Attendance";
+                    cout << "\n7.View Leaves";
+                    cout << "\n8.Approve Leave";
+                    cout << "\n9.Reject Leave";
+                    cout << "\n10.Logout";
+                    cout << "\nChoice: ";
+                    cin >> ch;
+
+                    switch (ch)
+                    {
+                    case 1: addStudent(); break;
+                    case 2: viewStudents(); break;
+                    case 3: updateStudent(); break;
+                    case 4: deleteStudent(); break;
+                    case 5: addMarks(); break;
+                    case 6: addAttendance(); break;
+                    case 7: viewLeaves(); break;
+                    case 8: approveLeave(); break;
+                    case 9: rejectLeave(); break;
+                    }
+                }
+                while (ch != 10);
+            }
+            else
+                cout << "\nInvalid Login\n";
+
+            break;
+        }
+
+        case 3:
+            registerStudent();
+            break;
+
+        case 4:
+        {
+            int index = studentLogin();
+
+            if (index != -1)
+            {
+                int ch;
+
+                do
+                {
+                    cout << "\n\n--- Student Panel ---";
+                    cout << "\n1.View Profile";
+                    cout << "\n2.Update Profile";
+                    cout << "\n3.Apply Leave";
+                    cout << "\n4.Check Leave Status";
+                    cout << "\n5.Logout";
+                    cout << "\nChoice: ";
+                    cin >> ch;
+
+                    switch (ch)
+                    {
+                    case 1: viewProfile(index); break;
+                    case 2: updateProfile(index); break;
+                    case 3: applyLeave(students[index].id); break;
+                    case 4: checkLeaveStatus(students[index].id); break;
+                    }
+                }
+                while (ch != 5);
+            }
+            else
+                cout << "\nInvalid Login\n";
+
+            break;
+        }
+
+        case 5:
+            cout << "\nThank You\n";
+            return 0;
+        }
+    }
+
+    return 0;
+}
